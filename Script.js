@@ -1,17 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // PAGE LOADER
+   
+  // PAGE LOADER
+document.addEventListener("DOMContentLoaded", function () {
     const pageLoader = document.getElementById("page-loader");
 
     if (pageLoader) {
-        window.addEventListener("load", function () {
+        setTimeout(function () {
             pageLoader.classList.add("hide");
-        });
 
-        // Fallback in case the load event has already fired
-        if (document.readyState === "complete") {
-            pageLoader.classList.add("hide");
-        }
+            setTimeout(function () {
+                pageLoader.style.display = "none";
+            }, 600);
+
+        }, 500);
     }
+}); 
 
     // MOBILE NAVIGATION
     const menuToggle = document.getElementById("menu-toggle");
